@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "737142955647",
+    "project_id": "pockettrack-9be23",
+    "storage_bucket": "pockettrack-9be23.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:737142955647:android:acd735e686d8ff794fa94a",
+        "android_client_info": {
+          "package_name": "com.mycompany.pockettrack"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "737142955647-mnousb567nsclq0546gilanmt3uf68a3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.pockettrack",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "737142955647-6iq629hmpi05sbmn10aqnb1ofpdre7e2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2BMW3_v5pxta-wfoplZS1sf4CxkPg5vA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "737142955647-6iq629hmpi05sbmn10aqnb1ofpdre7e2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "737142955647-dri619trm4ck3s36nu651t7r0vqeiuu3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.pockettrack"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
