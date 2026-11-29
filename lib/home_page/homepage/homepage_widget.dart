@@ -82,6 +82,44 @@ class _HomepageWidgetState extends State<HomepageWidget>
     super.dispose();
   }
 
+  Widget _buildStreamError(String message) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.cloud_off_outlined,
+              color: Color(0xFF003829),
+              size: 40.0,
+            ),
+            const SizedBox(height: 12.0),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: FlutterFlowTheme.of(context).titleMedium.override(
+                    color: Color(0xFF003829),
+                  ),
+            ),
+            const SizedBox(height: 6.0),
+            Text(
+              'Check your connection, then try again.',
+              textAlign: TextAlign.center,
+              style: FlutterFlowTheme.of(context).bodyMedium,
+            ),
+            const SizedBox(height: 16.0),
+            OutlinedButton.icon(
+              onPressed: () => safeSetState(() {}),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<TransactionsRecord>>(
@@ -92,6 +130,12 @@ class _HomepageWidgetState extends State<HomepageWidget>
         ),
       ),
       builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Scaffold(
+            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+            body: _buildStreamError('Your transactions could not be loaded.'),
+          );
+        }
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
@@ -155,6 +199,11 @@ class _HomepageWidgetState extends State<HomepageWidget>
             child: StreamBuilder<UsersRecord>(
               stream: UsersRecord.getDocument(currentUserReference!),
               builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return _buildStreamError(
+                    'Your account summary could not be loaded.',
+                  );
+                }
                 // Customize what your widget looks like when it's loading.
                 if (!snapshot.hasData) {
                   return Center(
